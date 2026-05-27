@@ -41,6 +41,7 @@
             align-items: center;
             position: relative;
             transition: background 1s ease;
+            color: var(--text-color);
         }
 
         /* 透過偽元素(::before)來實作平滑的背景顏色切換 (粉紅 <-> 憂鬱藍) */
@@ -90,16 +91,10 @@
         }
 
         @keyframes floatUp {
-            0% {
-                transform: translateY(0) translateX(0) rotate(0deg);
-                opacity: 0;
-            }
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
             10% { opacity: 0.8; }
             90% { opacity: 0.8; }
-            100% {
-                transform: translateY(-115vh) translateX(60px) rotate(360deg);
-                opacity: 0;
-            }
+            100% { transform: translateY(-115vh) translateX(60px) rotate(360deg); opacity: 0; }
         }
 
         /* [難過藍色眼淚] 樣式與向下墜落動畫 */
@@ -116,16 +111,10 @@
         }
 
         @keyframes fallDown {
-            0% {
-                transform: translateY(0) rotate(45deg) scale(0.8);
-                opacity: 0;
-            }
+            0% { transform: translateY(0) rotate(45deg) scale(0.8); opacity: 0; }
             15% { opacity: 0.6; }
             85% { opacity: 0.6; }
-            100% {
-                transform: translateY(115vh) rotate(45deg) scale(1.1);
-                opacity: 0;
-            }
+            100% { transform: translateY(115vh) rotate(45deg) scale(1.1); opacity: 0; }
         }
 
         /* ==========================================================================
@@ -144,24 +133,28 @@
         }
 
         .tab-btn {
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--pink-dark);
+            padding: 10px 25px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
             transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             font-weight: 700;
-            background-color: white;
-            color: var(--pink-dark);
-            padding: 8px 20px;
-            border-radius: 9999px;
-            border: 2px solid transparent;
             cursor: pointer;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 2px solid transparent;
         }
 
-        .tab-btn:hover, .tab-btn.active {
+        .tab-btn:hover, .tab-btn.active-tab {
             transform: translateY(-2px);
+            background: white;
             border-color: var(--pink-primary);
         }
 
+        body.sad-bg-mode .tab-btn { color: var(--blue-primary); }
+        body.sad-bg-mode .tab-btn:hover, body.sad-bg-mode .tab-btn.active-tab { border-color: var(--blue-primary); }
+
         /* ==========================================================================
-           4. 右上角幸福計分板 (會隨背景轉換自動變色)
+           4. 右上角幸福計分板
            ========================================================================== */
         .score-card {
             position: absolute;
@@ -187,13 +180,11 @@
             font-weight: 900;
         }
 
-        /* 負分時，計分板轉換為冷色調 */
         body.sad-bg-mode .score-card {
             color: var(--blue-primary);
             box-shadow: 0 10px 25px rgba(9, 132, 227, 0.25);
         }
 
-        /* 手機隱藏右上角計分板以防重疊，直接改放入分頁一內部 */
         @media (max-width: 900px) {
             .score-card {
                 position: relative;
@@ -228,7 +219,7 @@
         }
 
         /* ==========================================================================
-           6. 分頁一：認識情緒（遊戲排版與對話框樣式）
+           6. 分頁一：認識情緒
            ========================================================================== */
         .stage-layout {
             display: grid;
@@ -239,16 +230,9 @@
         }
 
         @media (max-width: 900px) {
-            .stage-layout {
-                grid-template-columns: 1fr;
-                gap: 15px;
-            }
-            .sidebar-card {
-                order: 2;
-            }
-            .center-card {
-                order: 1;
-            }
+            .stage-layout { grid-template-columns: 1fr; gap: 15px; }
+            .sidebar-card { order: 2; }
+            .center-card { order: 1; }
         }
 
         .sidebar-card {
@@ -292,171 +276,189 @@
             border: 2px solid transparent;
         }
 
-        .bubble-positive {
-            border-color: #e3faf2;
-            border-left: 6px solid var(--green-primary);
-        }
+        .bubble-positive { border-color: #e3faf2; border-left: 6px solid var(--green-primary); }
+        .bubble-positive:hover { transform: translateY(-3px) scale(1.03); background: #f0fdf4; box-shadow: 0 10px 20px rgba(43, 203, 186, 0.2); }
+        
+        .bubble-negative { border-color: #f1f2f6; border-left: 6px solid var(--gray-primary); }
+        .bubble-negative:hover { transform: translateY(-3px) scale(1.03); background: #f5f6fa; box-shadow: 0 10px 20px rgba(119, 140, 163, 0.2); }
 
-        .bubble-positive:hover {
-            transform: translateY(-3px) scale(1.03);
-            background: #f0fdf4;
-            box-shadow: 0 10px 20px rgba(43, 203, 186, 0.2);
-        }
-
-        .bubble-negative {
-            border-color: #f1f2f6;
-            border-left: 6px solid var(--gray-primary);
-        }
-
-        .bubble-negative:hover {
-            transform: translateY(-3px) scale(1.03);
-            background: #f5f6fa;
-            box-shadow: 0 10px 20px rgba(119, 140, 163, 0.2);
-        }
-
-        .speech-bubble:active {
-            transform: translateY(1px) scale(0.98);
-        }
+        .speech-bubble:active { transform: translateY(1px) scale(0.98); }
 
         @keyframes popBubble {
             0% { transform: scale(1); }
             50% { transform: scale(1.1); }
             100% { transform: scale(1); }
         }
-        .pop-active {
-            animation: popBubble 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.2);
-        }
+        .pop-active { animation: popBubble 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.2); }
 
-        /* 額外加入中央主視覺面板樣式 */
+        /* 中央角色區樣式 */
         .center-card {
-            background: rgba(255, 255, 255, 0.6);
-            border: 4px dashed white;
+            background: rgba(255, 255, 255, 0.7);
             border-radius: 30px;
             padding: 40px 20px;
             text-align: center;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
-            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border: 3px dashed white;
         }
     </style>
 </head>
 <body>
 
-    <div class="bubble-container" id="particle-area"></div>
+    <div class="bubble-container" id="bubbleContainer"></div>
 
     <div class="score-card">
-        幸福指數：<span id="score-text">0</span>
+        💖 幸福指數: <span id="scoreDisplay">0</span>
     </div>
 
     <div class="nav-container">
-        <button class="tab-btn active" onclick="switchTab('tab-game')">認識情緒</button>
-        <button class="tab-btn" onclick="switchTab('tab-info')">情緒小劇場</button>
+        <button class="tab-btn active-tab" onclick="switchTab('tab1', this)">💬 語句魔法</button>
+        <button class="tab-btn" onclick="switchTab('tab2', this)">🎨 情緒畫布</button>
+        <button class="tab-btn" onclick="switchTab('tab3', this)">👩‍🏫 教師專區</button>
     </div>
 
-    <div id="tab-game" class="tab-content active">
+    <div id="tab1" class="tab-content active">
         <div class="stage-layout">
             
             <div class="sidebar-card">
-                <div class="sidebar-title title-positive">☀️ 充滿能量</div>
-                <div class="speech-bubble bubble-positive" onclick="updateScore(1, this)">今天點心是我喜歡的！</div>
-                <div class="speech-bubble bubble-positive" onclick="updateScore(1, this)">交到新朋友了</div>
-                <div class="speech-bubble bubble-positive" onclick="updateScore(1, this)">老師誇獎我畫畫好看</div>
+                <div class="sidebar-title title-positive">☀️ 溫暖的話語</div>
+                <div class="speech-bubble bubble-positive" onclick="updateScore(10, this)">「你做得很棒了喔！」</div>
+                <div class="speech-bubble bubble-positive" onclick="updateScore(10, this)">「沒關係，我們慢慢來。」</div>
+                <div class="speech-bubble bubble-positive" onclick="updateScore(10, this)">「我會在這裡陪你。」</div>
+                <div class="speech-bubble bubble-positive" onclick="updateScore(10, this)">「需要幫忙隨時告訴我。」</div>
             </div>
 
             <div class="center-card">
-                <h1 class="text-3xl font-black text-gray-700 mb-4 tracking-wider">你今天感覺怎麼樣？</h1>
-                <p class="text-gray-500 font-bold mb-6">點擊左右兩邊的泡泡，看看天空的變化！</p>
-                <div class="text-8xl transition-all duration-300" id="main-emoji">😊</div>
+                <h1 class="text-3xl font-black text-gray-700 mb-4" id="mainTitle">用愛點亮心情</h1>
+                <p class="text-lg text-gray-600 mb-6" id="mainDesc">點擊左右兩邊的對話框，看看不同的話語會對心情造成什麼影響吧！</p>
+                <div class="text-7xl mb-4 transition-transform duration-300 hover:scale-110" id="emotionFace">😊</div>
             </div>
 
             <div class="sidebar-card">
-                <div class="sidebar-title title-negative">🌧️ 消耗能量</div>
-                <div class="speech-bubble bubble-negative" onclick="updateScore(-1, this)">忘記帶作業本了...</div>
-                <div class="speech-bubble bubble-negative" onclick="updateScore(-1, this)">跟好朋友吵架了</div>
-                <div class="speech-bubble bubble-negative" onclick="updateScore(-1, this)">不小心受傷了</div>
+                <div class="sidebar-title title-negative">🌧️ 冷漠的話語</div>
+                <div class="speech-bubble bubble-negative" onclick="updateScore(-10, this)">「你怎麼又弄錯了？」</div>
+                <div class="speech-bubble bubble-negative" onclick="updateScore(-10, this)">「快一點好不好！」</div>
+                <div class="speech-bubble bubble-negative" onclick="updateScore(-10, this)">「這很簡單吧，有什麼好哭的。」</div>
+                <div class="speech-bubble bubble-negative" onclick="updateScore(-10, this)">「我不想聽你解釋。」</div>
             </div>
 
         </div>
     </div>
 
-    <div id="tab-info" class="tab-content">
-        <div class="center-card max-w-2xl mx-auto mt-10">
-            <h2 class="text-3xl font-black text-gray-700 mb-6">情緒小劇場</h2>
-            <p class="text-gray-600 font-bold text-lg leading-loose">
-                這裡是預留的第二個分頁。<br>
-                老師未來可以在這裡放入情境故事、教學影片，<br>
-                或是讓學生作答的互動小測驗喔！
-            </p>
+    <div id="tab2" class="tab-content">
+        <div class="flex items-center justify-center h-full">
+            <div class="bg-white/70 p-10 rounded-3xl text-center border-2 border-white shadow-xl">
+                <h2 class="text-2xl font-bold text-gray-700 mb-4">🎨 這裡可以放學生的情緒畫作</h2>
+                <p class="text-gray-500">未來可擴充畫板功能或畫作藝廊</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab3" class="tab-content">
+        <div class="flex items-center justify-center h-full">
+            <div class="bg-white/70 p-10 rounded-3xl text-center border-2 border-white shadow-xl">
+                <h2 class="text-2xl font-bold text-gray-700 mb-4">👩‍🏫 教材與教案下載區</h2>
+                <p class="text-gray-500">提供老師下載空白學習單與課程引導手冊</p>
+            </div>
         </div>
     </div>
 
     <script>
+        // ==========================================
+        //  1. 核心狀態與 DOM 節點綁定
+        // ==========================================
         let score = 0;
-        const scoreElement = document.getElementById('score-text');
-        const bodyElement = document.body;
-        const emojiElement = document.getElementById('main-emoji');
-        const particleArea = document.getElementById('particle-area');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const body = document.body;
+        const bubbleContainer = document.getElementById('bubbleContainer');
+        const emotionFace = document.getElementById('emotionFace');
+        const mainTitle = document.getElementById('mainTitle');
+        const mainDesc = document.getElementById('mainDesc');
 
-        // 分頁切換功能
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            
-            document.getElementById(tabId).classList.add('active');
-            event.target.classList.add('active');
-        }
-
-        // 計分與狀態更新功能
-        function updateScore(points, bubbleElement) {
-            // 點擊特效
-            bubbleElement.classList.add('pop-active');
-            setTimeout(() => {
-                bubbleElement.classList.remove('pop-active');
-            }, 400);
-
-            // 更新分數
+        // ==========================================
+        //  2. 計分與背景轉換邏輯
+        // ==========================================
+        function updateScore(points, element) {
             score += points;
-            scoreElement.textContent = score;
+            scoreDisplay.innerText = score;
 
-            // 切換整體情緒狀態 (改變背景顏色與表情)
+            // 觸發點擊的微動畫 (Pop效果)
+            element.classList.remove('pop-active');
+            void element.offsetWidth; // 觸發 reflow 重新啟動動畫
+            element.classList.add('pop-active');
+
+            // 判斷當前情緒狀態
             if (score < 0) {
-                bodyElement.classList.add('sad-bg-mode');
-                emojiElement.textContent = '😢';
+                body.classList.add('sad-bg-mode');
+                emotionFace.innerText = '😢';
+                mainTitle.innerText = '心裡下雨了...';
+                mainDesc.innerText = '冷漠的話語會讓人感到難過與孤單。';
+            } else if (score >= 30) {
+                body.classList.remove('sad-bg-mode');
+                emotionFace.innerText = '🥰';
+                mainTitle.innerText = '滿滿的愛與安全感！';
+                mainDesc.innerText = '溫暖的話語能給予我們強大的力量。';
             } else {
-                bodyElement.classList.remove('sad-bg-mode');
-                emojiElement.textContent = '😊';
+                body.classList.remove('sad-bg-mode');
+                emotionFace.innerText = '😊';
+                mainTitle.innerText = '用愛點亮心情';
+                mainDesc.innerText = '點擊左右兩邊的對話框，看看不同的話語會對心情造成什麼影響吧！';
             }
         }
 
-        // 動態生成粒子 (泡泡或眼淚) 功能
-        function spawnParticle() {
+        // ==========================================
+        //  3. 分頁切換邏輯
+        // ==========================================
+        function switchTab(tabId, btnElement) {
+            // 隱藏所有內容，顯示目標內容
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+
+            // 處理按鈕 Active 狀態
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active-tab'));
+            btnElement.classList.add('active-tab');
+        }
+
+        // ==========================================
+        //  4. 動態生成背景粒子 (泡泡/眼淚)
+        // ==========================================
+        function createParticle() {
             const particle = document.createElement('div');
             
-            if (score >= 0) {
-                particle.classList.add('bubble');
-                const size = Math.random() * 40 + 20; // 隨機大小 20px-60px
-                particle.style.width = `${size}px`;
-                particle.style.height = `${size}px`;
-                particle.style.left = `${Math.random() * 100}vw`; // 隨機 X 軸位置
-                particle.style.animationDuration = `${Math.random() * 6 + 8}s`; // 隨機飄浮速度
+            // 隨機水平位置
+            particle.style.left = Math.random() * 100 + 'vw';
+            
+            // 隨機大小 (15px ~ 35px)
+            const size = Math.random() * 20 + 15;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+
+            if (score < 0) {
+                // 生成難過眼淚
+                particle.className = 'tear-drop';
+                // 眼淚掉落較快 (3~5秒)
+                particle.style.animationDuration = (Math.random() * 2 + 3) + 's'; 
             } else {
-                particle.classList.add('tear-drop');
-                const size = Math.random() * 15 + 15; // 隨機大小 15px-30px
-                particle.style.width = `${size}px`;
-                particle.style.height = `${size}px`;
-                particle.style.left = `${Math.random() * 100}vw`;
-                particle.style.animationDuration = `${Math.random() * 3 + 3}s`; // 墜落速度
+                // 生成幸福泡泡
+                particle.className = 'bubble';
+                // 泡泡飄升較慢 (6~11秒)
+                particle.style.animationDuration = (Math.random() * 5 + 6) + 's';
             }
 
-            particleArea.appendChild(particle);
+            bubbleContainer.appendChild(particle);
 
-            // 動畫結束後自動移除該元素，防止網頁卡頓
+            // 動畫結束後自動清除 DOM 節點，防止網頁變卡
             setTimeout(() => {
                 particle.remove();
-            }, 12000);
+            }, 12000); 
         }
 
-        // 每隔 800 毫秒產生一個新的粒子特效
-        setInterval(spawnParticle, 800);
+        // 每隔 1.2 秒生成一個新的粒子
+        setInterval(createParticle, 1200);
+
+        // 初始化時先產生幾個泡泡，讓畫面不至於太過空白
+        for(let i=0; i<5; i++){
+            setTimeout(createParticle, i * 300);
+        }
     </script>
 </body>
 </html>
