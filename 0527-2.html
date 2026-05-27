@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用愛點亮心情 - 國小教師情緒教育互動網頁</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-gradient-start: #ffe5ec;
+            --bg-gradient-end: #ffc2d1;
+            --text-color: #4a4a4a;
+            --pink-dark: #ff477e;
+            --green-primary: #2bcbba;
+            --gray-primary: #778ca3;
+            --blue-primary: #0984e3;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: background 1s ease;
+        }
+
+        /* 背景切換效果 */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            opacity: 0;
+            transition: opacity 1s ease;
+            z-index: 0;
+            pointer-events: none;
+        }
+        body.sad-bg-mode::before { opacity: 1; }
+
+        /* 計分板 */
+        .score-card {
+            position: absolute; top: 20px; right: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 50px;
+            color: var(--pink-dark);
+            box-shadow: 0 10px 25px rgba(255, 112, 150, 0.25);
+            font-weight: 700;
+            z-index: 10;
+        }
+        body.sad-bg-mode .score-card { color: var(--blue-primary); }
+
+        /* 對話框樣式 */
+        .speech-bubble {
+            background: white; padding: 14px 18px; border-radius: 18px;
+            cursor: pointer; transition: all 0.2s ease; border: 2px solid transparent;
+            margin: 10px; display: inline-block;
+        }
+        .bubble-positive { border-left: 6px solid var(--green-primary); }
+        .bubble-negative { border-left: 6px solid var(--gray-primary); }
+        .pop-active { animation: popBubble 0.4s ease; }
+
+        @keyframes popBubble {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="score-card">幸福指數：<span id="score-count">0</span></div>
+
+    <div class="flex flex-col items-center justify-center h-full z-10 text-center">
+        <h1 class="text-3xl font-black mb-8 text-gray-700">今天的心情是什麼樣的呢？</h1>
+        
+        <div class="mb-6">
+            <h2 class="text-xl font-bold mb-4 text-green-600">我感到開心的事情：</h2>
+            <div class="speech-bubble bubble-positive" onclick="addScore(1)">今天有下課時間！</div>
+            <div class="speech-bubble bubble-positive" onclick="addScore(1)">學會了新的數學題！</div>
+        </div>
+
+        <div>
+            <h2 class="text-xl font-bold mb-4 text-gray-600">我感到困擾的事情：</h2>
+            <div class="speech-bubble bubble-negative" onclick="addScore(-1)">忘記帶作業了...</div>
+            <div class="speech-bubble bubble-negative" onclick="addScore(-1)">跟好朋友吵架了。</div>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        const scoreDisplay = document.getElementById('score-count');
+        const body = document.body;
+
+        function addScore(val) {
+            score += val;
+            scoreDisplay.textContent = score;
+
+            // 觸發視覺回饋
+            event.target.classList.add('pop-active');
+            setTimeout(() => event.target.classList.remove('pop-active'), 400);
+
+            // 背景切換
+            if (score < 0) {
+                body.classList.add('sad-bg-mode');
+            } else {
+                body.classList.remove('sad-bg-mode');
+            }
+        }
+    </script>
+</body>
+</html>
