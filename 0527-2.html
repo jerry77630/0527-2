@@ -138,15 +138,26 @@
             width: 100%;
             max-width: 800px;
             padding: 0 15px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
         }
 
         .tab-btn {
             transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             font-weight: 700;
+            background-color: white;
+            color: var(--pink-dark);
+            padding: 8px 20px;
+            border-radius: 9999px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
         }
 
-        .tab-btn:hover {
+        .tab-btn:hover, .tab-btn.active {
             transform: translateY(-2px);
+            border-color: var(--pink-primary);
         }
 
         /* ==========================================================================
@@ -315,6 +326,17 @@
         .pop-active {
             animation: popBubble 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.2);
         }
+
+        /* 額外加入中央主視覺面板樣式 */
+        .center-card {
+            background: rgba(255, 255, 255, 0.6);
+            border: 4px dashed white;
+            border-radius: 30px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(10px);
+        }
     </style>
 </head>
 <body>
@@ -325,9 +347,9 @@
         幸福指數：<span id="score-text">0</span>
     </div>
 
-    <div class="nav-container flex justify-center gap-4">
-        <button class="tab-btn bg-white text-pink-500 px-6 py-2 rounded-full shadow-md border-2 border-transparent hover:border-pink-400 active:border-pink-400" onclick="switchTab('tab-game')">認識情緒</button>
-        <button class="tab-btn bg-white text-pink-500 px-6 py-2 rounded-full shadow-md border-2 border-transparent hover:border-pink-400 active:border-pink-400" onclick="switchTab('tab-info')">情緒小劇場</button>
+    <div class="nav-container">
+        <button class="tab-btn active" onclick="switchTab('tab-game')">認識情緒</button>
+        <button class="tab-btn" onclick="switchTab('tab-info')">情緒小劇場</button>
     </div>
 
     <div id="tab-game" class="tab-content active">
@@ -340,7 +362,7 @@
                 <div class="speech-bubble bubble-positive" onclick="updateScore(1, this)">老師誇獎我畫畫好看</div>
             </div>
 
-            <div class="bg-white/60 backdrop-blur-md border-4 border-dashed border-white rounded-[30px] p-8 text-center shadow-lg" style="order: 1;">
+            <div class="center-card">
                 <h1 class="text-3xl font-black text-gray-700 mb-4 tracking-wider">你今天感覺怎麼樣？</h1>
                 <p class="text-gray-500 font-bold mb-6">點擊左右兩邊的泡泡，看看天空的變化！</p>
                 <div class="text-8xl transition-all duration-300" id="main-emoji">😊</div>
@@ -357,7 +379,7 @@
     </div>
 
     <div id="tab-info" class="tab-content">
-        <div class="bg-white/60 backdrop-blur-md border-4 border-dashed border-white rounded-[30px] p-10 max-w-2xl mx-auto mt-8 text-center shadow-lg">
+        <div class="center-card max-w-2xl mx-auto mt-10">
             <h2 class="text-3xl font-black text-gray-700 mb-6">情緒小劇場</h2>
             <p class="text-gray-600 font-bold text-lg leading-loose">
                 這裡是預留的第二個分頁。<br>
@@ -374,22 +396,28 @@
         const emojiElement = document.getElementById('main-emoji');
         const particleArea = document.getElementById('particle-area');
 
+        // 分頁切換功能
         function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(tab => {
-                tab.classList.remove('active');
-            });
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
             document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
         }
 
+        // 計分與狀態更新功能
         function updateScore(points, bubbleElement) {
+            // 點擊特效
             bubbleElement.classList.add('pop-active');
             setTimeout(() => {
                 bubbleElement.classList.remove('pop-active');
             }, 400);
 
+            // 更新分數
             score += points;
             scoreElement.textContent = score;
 
+            // 切換整體情緒狀態 (改變背景顏色與表情)
             if (score < 0) {
                 bodyElement.classList.add('sad-bg-mode');
                 emojiElement.textContent = '😢';
@@ -399,32 +427,35 @@
             }
         }
 
+        // 動態生成粒子 (泡泡或眼淚) 功能
         function spawnParticle() {
             const particle = document.createElement('div');
             
             if (score >= 0) {
                 particle.classList.add('bubble');
-                const size = Math.random() * 40 + 20; 
+                const size = Math.random() * 40 + 20; // 隨機大小 20px-60px
                 particle.style.width = `${size}px`;
                 particle.style.height = `${size}px`;
-                particle.style.left = `${Math.random() * 100}vw`;
-                particle.style.animationDuration = `${Math.random() * 6 + 8}s`; 
+                particle.style.left = `${Math.random() * 100}vw`; // 隨機 X 軸位置
+                particle.style.animationDuration = `${Math.random() * 6 + 8}s`; // 隨機飄浮速度
             } else {
                 particle.classList.add('tear-drop');
-                const size = Math.random() * 15 + 15;
+                const size = Math.random() * 15 + 15; // 隨機大小 15px-30px
                 particle.style.width = `${size}px`;
                 particle.style.height = `${size}px`;
                 particle.style.left = `${Math.random() * 100}vw`;
-                particle.style.animationDuration = `${Math.random() * 3 + 3}s`;
+                particle.style.animationDuration = `${Math.random() * 3 + 3}s`; // 墜落速度
             }
 
             particleArea.appendChild(particle);
 
+            // 動畫結束後自動移除該元素，防止網頁卡頓
             setTimeout(() => {
                 particle.remove();
-            }, 11000);
+            }, 12000);
         }
 
+        // 每隔 800 毫秒產生一個新的粒子特效
         setInterval(spawnParticle, 800);
     </script>
 </body>
